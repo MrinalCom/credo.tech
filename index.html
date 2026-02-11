@@ -6,29 +6,24 @@
     <title>Credo Tech | Enterprise Technology Solutions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #6366f1;
-            --primary-light: #818cf8;
-            --primary-dark: #4f46e5;
-            --accent: #ec4899;
-            --accent-light: #f472b6;
-            --success: #10b981;
-            --dark: #0f172a;
-            --darker: #020617;
-            --light: #f8fafc;
-            --gray: #94a3b8;
-            --gray-light: #cbd5e1;
-            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        :root {
+            --neon-green: #00ff88;
+            --electric-cyan: #00ffff;
+            --pure-black: #000000;
+            --dark-black: #0a0a0a;
+            --card-black: #111111;
+            --border-gray: #1a1a1a;
+            --text-white: #ffffff;
+            --text-gray: #888888;
+            --text-muted: #555555;
         }
 
         html {
@@ -36,48 +31,77 @@
         }
 
         body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--darker);
-            color: var(--light);
-            overflow-x: hidden;
+            font-family: 'Outfit', -apple-system, sans-serif;
+            background: var(--pure-black);
+            color: var(--text-white);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        /* Sophisticated Background */
-        .mesh-gradient {
+        /* Animated Grid Background */
+        .grid-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: 0;
-            opacity: 0.6;
-            background: 
-                radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.15) 0px, transparent 50%),
-                radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 0.12) 0px, transparent 50%),
-                radial-gradient(at 52% 99%, hsla(354, 98%, 61%, 0.13) 0px, transparent 50%),
-                radial-gradient(at 10% 29%, hsla(256, 96%, 67%, 0.15) 0px, transparent 50%),
-                radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 0.10) 0px, transparent 50%),
-                radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 0.12) 0px, transparent 50%),
-                radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 0.11) 0px, transparent 50%);
-            animation: meshShift 15s ease infinite;
+            opacity: 0.15;
+            background-image: 
+                linear-gradient(var(--border-gray) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-gray) 1px, transparent 1px);
+            background-size: 80px 80px;
+            animation: gridSlide 30s linear infinite;
         }
 
-        @keyframes meshShift {
-            0%, 100% { opacity: 0.6; }
-            50% { opacity: 0.8; }
+        @keyframes gridSlide {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(80px); }
         }
 
-        .noise {
+        /* Glow Orbs */
+        .glow-orb {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            border-radius: 50%;
+            filter: blur(100px);
             pointer-events: none;
+            z-index: 1;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .glow-orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.15), transparent);
+            top: -10%;
+            right: -10%;
+            animation-delay: 0s;
+        }
+
+        .glow-orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1), transparent);
+            bottom: 10%;
+            left: -5%;
+            animation-delay: 5s;
+        }
+
+        .glow-orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.12), transparent);
+            top: 40%;
+            left: 40%;
+            animation-delay: 10s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+            25% { transform: translate(100px, -100px) scale(1.1); opacity: 0.8; }
+            50% { transform: translate(-50px, 100px) scale(0.9); opacity: 1; }
+            75% { transform: translate(80px, 50px) scale(1.05); opacity: 0.9; }
         }
 
         /* Navigation */
@@ -86,117 +110,89 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding: 1.5rem 0;
-            background: rgba(2, 6, 23, 0.8);
-            backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
             z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        nav.scrolled {
-            padding: 1rem 0;
-            background: rgba(2, 6, 23, 0.95);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 24px 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-gray);
         }
 
         .nav-container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 0 3rem;
+            padding: 0 60px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            font-family: 'Sora', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--neon-green), var(--electric-cyan));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            letter-spacing: -0.5px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .logo::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            animation: pulse-dot 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse-dot {
-            0%, 100% { 
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7);
-            }
-            50% { 
-                transform: scale(1.2);
-                box-shadow: 0 0 0 10px rgba(236, 72, 153, 0);
-            }
+            filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.3));
         }
 
         .nav-links {
             display: flex;
-            gap: 3rem;
+            gap: 50px;
             list-style: none;
             align-items: center;
         }
 
         .nav-links a {
-            color: var(--gray-light);
+            color: var(--text-gray);
             text-decoration: none;
             font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
-            letter-spacing: 0.3px;
         }
 
-        .nav-links a:hover {
-            color: var(--light);
-        }
-
-        .nav-links a::after {
+        .nav-links a::before {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: -8px;
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--primary);
-            transition: width 0.3s ease;
+            background: var(--neon-green);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px var(--neon-green);
         }
 
-        .nav-links a:hover::after {
+        .nav-links a:hover {
+            color: var(--text-white);
+        }
+
+        .nav-links a:hover::before {
             width: 100%;
         }
 
         .nav-cta {
-            padding: 0.7rem 1.8rem;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
+            padding: 12px 32px;
+            background: var(--pure-black);
+            border: 2px solid var(--neon-green);
             border-radius: 50px;
             font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            color: var(--neon-green) !important;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2), inset 0 0 20px rgba(0, 255, 136, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .nav-cta:hover {
+            background: var(--neon-green);
+            color: var(--pure-black) !important;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
             transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.4);
         }
 
-        .nav-cta::after {
+        .nav-cta::before {
             display: none;
         }
 
@@ -207,494 +203,341 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 8rem 3rem 4rem;
+            padding: 180px 60px 100px;
             z-index: 2;
         }
 
         .hero-content {
             max-width: 1400px;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 6rem;
-            align-items: center;
-        }
-
-        .hero-text {
-            animation: fadeInUp 1s ease-out;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            margin: 0 auto;
+            text-align: center;
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.6rem 1.2rem;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.2);
+            gap: 12px;
+            padding: 10px 24px;
+            background: var(--pure-black);
+            border: 1px solid var(--border-gray);
             border-radius: 50px;
-            font-size: 0.85rem;
+            font-size: 13px;
             font-weight: 600;
-            color: var(--primary-light);
-            margin-bottom: 2rem;
-            backdrop-filter: blur(10px);
+            color: var(--neon-green);
+            margin-bottom: 40px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+            animation: fadeInDown 1s ease-out;
         }
 
-        .hero-badge span {
-            width: 6px;
-            height: 6px;
-            background: var(--success);
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--neon-green);
             border-radius: 50%;
-            animation: pulse-dot 2s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--neon-green);
+            animation: pulse 2s ease-in-out infinite;
         }
 
-        .hero-text h1 {
-            font-family: 'Syne', sans-serif;
-            font-size: 5rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            letter-spacing: -2px;
-            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7);
+            }
+            50% { 
+                transform: scale(1.2);
+                box-shadow: 0 0 0 12px rgba(0, 255, 136, 0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: clamp(64px, 11vw, 160px);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--neon-green), var(--electric-cyan));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            display: inline-block;
+            filter: drop-shadow(0 0 30px rgba(0, 255, 136, 0.3));
         }
 
-        .hero-text .gradient-text {
-            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            display: inline;
-        }
-
-        .hero-text p {
-            font-size: 1.25rem;
-            color: var(--gray-light);
-            line-height: 1.8;
-            margin-bottom: 3rem;
-            max-width: 90%;
+        .hero p {
+            font-size: clamp(18px, 2.5vw, 26px);
+            color: var(--text-gray);
+            max-width: 750px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease-out 0.4s both;
         }
 
         .hero-buttons {
             display: flex;
-            gap: 1.2rem;
+            gap: 20px;
+            justify-content: center;
             flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
         }
 
         .btn {
-            padding: 1rem 2.5rem;
+            padding: 20px 48px;
             border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
+            font-weight: 700;
+            font-size: 16px;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             border: none;
-            font-family: 'DM Sans', sans-serif;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
+            font-family: 'Outfit', sans-serif;
             position: relative;
             overflow: hidden;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            background: linear-gradient(135deg, var(--neon-green), var(--electric-cyan));
+            color: var(--pure-black);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
         }
 
         .btn-primary::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s ease;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
         }
 
         .btn-primary:hover::before {
-            left: 100%;
+            width: 400px;
+            height: 400px;
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 50px rgba(0, 255, 136, 0.5);
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--light);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
+            background: transparent;
+            color: var(--text-white);
+            border: 2px solid var(--border-gray);
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
+            border-color: var(--neon-green);
+            background: rgba(0, 255, 136, 0.05);
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
         }
 
-        /* Stats Section */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 4rem;
-            padding-top: 3rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .stat-item {
-            text-align: left;
-        }
-
-        .stat-number {
-            font-family: 'Syne', sans-serif;
-            font-size: 3rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: var(--gray);
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        /* Hero Visual */
-        .hero-visual {
-            position: relative;
-            height: 600px;
-            animation: fadeInUp 1s ease-out 0.3s both;
-        }
-
-        .floating-card {
-            position: absolute;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            padding: 2rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(2deg); }
-        }
-
-        .floating-card:nth-child(1) {
-            top: 10%;
-            left: 10%;
-            width: 280px;
-            animation-delay: 0s;
-        }
-
-        .floating-card:nth-child(2) {
-            top: 50%;
-            right: 5%;
-            width: 240px;
-            animation-delay: 1s;
-        }
-
-        .floating-card:nth-child(3) {
-            bottom: 10%;
-            left: 20%;
-            width: 260px;
-            animation-delay: 2s;
-        }
-
-        .card-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
-        }
-
-        .card-title {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .card-text {
-            font-size: 0.9rem;
-            color: var(--gray-light);
-            line-height: 1.6;
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Services Section */
         .services {
             position: relative;
-            padding: 8rem 3rem;
+            padding: 140px 60px;
             z-index: 2;
+            background: var(--pure-black);
         }
 
-        .container {
+        .services-container {
             max-width: 1400px;
             margin: 0 auto;
         }
 
         .section-header {
             text-align: center;
-            max-width: 700px;
-            margin: 0 auto 5rem;
+            margin-bottom: 100px;
         }
 
         .section-tag {
             display: inline-block;
-            padding: 0.5rem 1rem;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 8px 20px;
+            background: var(--pure-black);
+            border: 1px solid var(--border-gray);
             border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--primary-light);
-            margin-bottom: 1.5rem;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--electric-cyan);
+            margin-bottom: 24px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 3px;
         }
 
         .section-header h2 {
-            font-family: 'Syne', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            letter-spacing: -1px;
+            font-family: 'Sora', sans-serif;
+            font-size: clamp(42px, 7vw, 84px);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
         }
 
         .section-header p {
-            font-size: 1.2rem;
-            color: var(--gray-light);
-            line-height: 1.7;
+            font-size: 22px;
+            color: var(--text-gray);
         }
 
-        .services-grid {
+        /* Bento Grid */
+        .bento-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 24px;
+            margin-bottom: 120px;
         }
 
-        .service-card {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.05));
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .bento-card {
+            background: var(--card-black);
+            border: 1px solid var(--border-gray);
             border-radius: 24px;
-            padding: 3rem;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 48px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
         }
 
-        .service-card::before {
+        .bento-card::before {
             content: '';
             position: absolute;
             top: 0;
-            left: 0;
+            left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
-            opacity: 0;
-            transition: opacity 0.4s ease;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.05), transparent);
+            transition: left 0.6s;
         }
 
-        .service-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(99, 102, 241, 0.3);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        .bento-card:hover::before {
+            left: 100%;
         }
 
-        .service-card:hover::before {
-            opacity: 1;
+        .bento-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.2), 0 20px 60px rgba(0, 0, 0, 0.8);
         }
 
-        .service-number {
-            position: relative;
-            font-family: 'Syne', sans-serif;
-            font-size: 3rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            opacity: 0.3;
-            margin-bottom: 1rem;
-        }
+        .bento-large { grid-column: span 3; grid-row: span 2; }
+        .bento-medium { grid-column: span 2; }
+        .bento-wide { grid-column: span 6; background: linear-gradient(135deg, var(--card-black), #0a0a0a); }
 
         .service-icon {
-            position: relative;
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            font-size: 64px;
+            margin-bottom: 28px;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.3));
         }
 
-        .service-card h3 {
-            position: relative;
-            font-family: 'Syne', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            letter-spacing: -0.5px;
+        .bento-card h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
         }
 
-        .service-card p {
-            position: relative;
-            color: var(--gray-light);
-            font-size: 1rem;
+        .bento-card p {
+            color: var(--text-gray);
+            font-size: 16px;
             line-height: 1.7;
         }
 
-        /* Features Section */
-        .features {
-            position: relative;
-            padding: 8rem 3rem;
-            z-index: 2;
-        }
-
-        .features-grid {
+        /* Stats */
+        .stats {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 140px;
         }
 
-        .feature-image {
-            position: relative;
-            height: 500px;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+        .stat-card {
+            background: var(--card-black);
+            border: 1px solid var(--border-gray);
             border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            padding: 60px 48px;
+            text-align: center;
+            position: relative;
             overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .feature-image::before {
+        .stat-card::after {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            animation: pulse-glow 3s ease-in-out infinite;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+            transition: left 0.8s;
         }
 
-        @keyframes pulse-glow {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        .stat-card:hover::after {
+            left: 100%;
         }
 
-        .feature-icon-large {
-            font-size: 8rem;
-            position: relative;
-            z-index: 1;
-            filter: drop-shadow(0 20px 40px rgba(99, 102, 241, 0.4));
+        .stat-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.2);
         }
 
-        .features-list {
-            list-style: none;
+        .stat-number {
+            font-family: 'Sora', sans-serif;
+            font-size: 80px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-green), var(--electric-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 12px;
+            letter-spacing: -0.04em;
         }
 
-        .features-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
+        .stat-label {
+            font-size: 18px;
+            color: var(--text-gray);
+            font-weight: 500;
         }
 
-        .features-list li:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(99, 102, 241, 0.2);
-            transform: translateX(10px);
-        }
-
-        .feature-check {
-            width: 28px;
-            height: 28px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 0.9rem;
-        }
-
-        .feature-content h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .feature-content p {
-            color: var(--gray-light);
-            line-height: 1.6;
-        }
-
-        /* Contact Section */
+        /* Contact Form */
         .contact {
+            padding: 140px 60px;
             position: relative;
-            padding: 8rem 3rem;
             z-index: 2;
+            background: var(--pure-black);
         }
 
         .contact-container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.05));
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--card-black);
+            border: 1px solid var(--border-gray);
             border-radius: 32px;
-            padding: 4rem;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            padding: 80px;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 0 60px rgba(0, 255, 136, 0.1);
         }
 
         .contact-container::before {
@@ -704,313 +547,219 @@
             right: -50%;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent);
-            animation: rotate 20s linear infinite;
+            background: conic-gradient(from 0deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            animation: spin 15s linear infinite;
         }
 
-        @keyframes rotate {
+        @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
 
-        .form-content {
+        .contact-content {
             position: relative;
             z-index: 1;
         }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
+        .contact h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: clamp(42px, 7vw, 72px);
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: -0.03em;
         }
 
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.7rem;
-            font-weight: 600;
-            color: var(--light);
-            font-size: 0.95rem;
-            letter-spacing: 0.3px;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: var(--light);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: rgba(99, 102, 241, 0.05);
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
-        }
-
-        .form-group textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: var(--gray);
-        }
-
-        .submit-btn {
-            width: 100%;
-            margin-top: 1rem;
-            padding: 1.2rem;
-            font-size: 1.1rem;
+        .contact-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 60px;
+            font-size: 20px;
         }
 
         .success-message {
             display: none;
-            padding: 1.5rem;
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 12px;
-            color: var(--success);
+            padding: 24px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--neon-green);
+            border-radius: 16px;
+            color: var(--neon-green);
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 32px;
             font-weight: 600;
-            animation: slideDown 0.5s ease-out;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+            animation: slideIn 0.5s ease-out;
         }
 
-        @keyframes slideDown {
-            from {
-                transform: translateY(-20px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
         .success-message.show {
             display: block;
         }
 
-        /* Social Section */
-        .social {
-            position: relative;
-            padding: 6rem 3rem;
-            text-align: center;
-            z-index: 2;
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
         }
 
-        .social-container {
-            max-width: 600px;
-            margin: 0 auto;
+        .form-group {
+            margin-bottom: 24px;
         }
 
-        .social h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            letter-spacing: -1px;
-        }
-
-        .social p {
-            color: var(--gray-light);
-            font-size: 1.1rem;
-            margin-bottom: 3rem;
-        }
-
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1.5rem 3rem;
-            background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(99, 102, 241, 0.1));
-            border: 2px solid rgba(236, 72, 153, 0.3);
-            border-radius: 50px;
-            text-decoration: none;
-            color: var(--light);
-            font-size: 1.3rem;
+        .form-group label {
+            display: block;
+            font-size: 13px;
             font-weight: 700;
-            font-family: 'Syne', sans-serif;
+            margin-bottom: 12px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 24px;
+            background: var(--pure-black);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            color: var(--text-white);
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            background: var(--card-black);
+            box-shadow: 0 0 0 4px rgba(0, 255, 136, 0.1), 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, var(--neon-green), var(--electric-cyan));
+            color: var(--pure-black);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 12px;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
         }
 
-        .social-link::before {
+        .submit-btn::before {
             content: '';
             position: absolute;
             top: 50%;
             left: 50%;
             width: 0;
             height: 0;
-            background: linear-gradient(135deg, var(--accent), var(--primary));
+            background: rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             transform: translate(-50%, -50%);
-            transition: width 0.6s ease, height 0.6s ease;
+            transition: width 0.6s, height 0.6s;
         }
 
-        .social-link:hover::before {
-            width: 400px;
-            height: 400px;
+        .submit-btn:hover::before {
+            width: 500px;
+            height: 500px;
         }
 
-        .social-link:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.4);
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 50px rgba(0, 255, 136, 0.5);
         }
 
-        .social-icon {
-            font-size: 2.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .social-username {
-            position: relative;
-            z-index: 1;
-            letter-spacing: -0.5px;
-        }
-
-        /* CTA Banner */
-        .cta-banner {
-            position: relative;
-            padding: 8rem 3rem;
-            z-index: 2;
-        }
-
-        .cta-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            text-align: center;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 32px;
-            padding: 5rem 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-content::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: repeating-linear-gradient(
-                45deg,
-                transparent,
-                transparent 10px,
-                rgba(255, 255, 255, 0.03) 10px,
-                rgba(255, 255, 255, 0.03) 20px
-            );
-            animation: slide 20s linear infinite;
-        }
-
-        @keyframes slide {
-            from { transform: translate(0, 0); }
-            to { transform: translate(50px, 50px); }
-        }
-
-        .cta-content h2 {
-            position: relative;
-            font-family: 'Syne', sans-serif;
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            color: white;
-            letter-spacing: -1px;
-        }
-
-        .cta-content p {
-            position: relative;
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 2.5rem;
-        }
-
-        .cta-buttons {
-            position: relative;
-            display: flex;
-            gap: 1.2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-white {
-            background: white;
-            color: var(--primary);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-white:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         /* Footer */
         footer {
+            padding: 120px 60px 60px;
+            background: var(--dark-black);
+            border-top: 1px solid var(--border-gray);
             position: relative;
-            padding: 4rem 3rem 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
             z-index: 2;
         }
 
-        .footer-content {
+        .footer-container {
             max-width: 1400px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 4rem;
-            margin-bottom: 3rem;
+            gap: 80px;
+            margin-bottom: 80px;
         }
 
         .footer-brand h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            font-family: 'Sora', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--neon-green), var(--electric-cyan));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 1rem;
         }
 
         .footer-brand p {
-            color: var(--gray);
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--neon-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 12px 24px;
+            border: 1px solid var(--border-gray);
+            border-radius: 50px;
+            background: var(--pure-black);
+        }
+
+        .social-link:hover {
+            transform: translateX(5px);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
         }
 
         .footer-section h4 {
-            font-family: 'Syne', sans-serif;
+            font-size: 12px;
             font-weight: 700;
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            color: var(--text-gray);
         }
 
         .footer-section ul {
@@ -1018,74 +767,62 @@
         }
 
         .footer-section ul li {
-            margin-bottom: 0.8rem;
+            margin-bottom: 16px;
         }
 
         .footer-section ul li a {
-            color: var(--gray);
+            color: var(--text-gray);
             text-decoration: none;
-            transition: color 0.3s ease;
+            transition: all 0.3s;
+            display: inline-block;
         }
 
         .footer-section ul li a:hover {
-            color: var(--primary-light);
+            color: var(--text-white);
+            transform: translateX(5px);
         }
 
         .footer-bottom {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 60px;
+            border-top: 1px solid var(--border-gray);
             text-align: center;
-            color: var(--gray);
-            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-size: 14px;
         }
 
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 4rem;
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
             }
-
-            .hero-visual {
-                height: 400px;
-            }
-
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr 1fr;
-                gap: 3rem;
-            }
+            .bento-large { grid-column: span 4; }
+            .bento-medium { grid-column: span 2; }
+            .bento-wide { grid-column: span 4; }
         }
 
         @media (max-width: 768px) {
-            .nav-links {
+            .nav-container,
+            .hero,
+            .services,
+            .contact,
+            footer {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+
+            .nav-links li:not(:last-child) {
                 display: none;
             }
 
-            .hero-text h1 {
-                font-size: 3rem;
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-large, .bento-medium, .bento-wide {
+                grid-column: span 1;
             }
 
             .stats {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .section-header h2 {
-                font-size: 2.5rem;
-            }
-
-            .services-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1094,31 +831,23 @@
             }
 
             .contact-container {
-                padding: 2.5rem;
+                padding: 50px 30px;
             }
 
-            .cta-content {
-                padding: 3rem 2rem;
-            }
-
-            .cta-content h2 {
-                font-size: 2rem;
-            }
-
-            .footer-content {
+            .footer-container {
                 grid-template-columns: 1fr;
-                gap: 2rem;
+                gap: 50px;
             }
         }
 
-        /* Scroll animations */
-        .fade-in {
+        /* Scroll Reveal */
+        .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .fade-in.visible {
+        .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
@@ -1126,173 +855,98 @@
 </head>
 <body>
     <!-- Background Effects -->
-    <div class="mesh-gradient"></div>
-    <div class="noise"></div>
+    <div class="grid-overlay"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
 
     <!-- Navigation -->
-    <nav id="navbar">
+    <nav>
         <div class="nav-container">
-            <div class="logo">CREDO TECH</div>
+            <div class="logo">CREDO</div>
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
                 <li><a href="#services">Services</a></li>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#contact" class="nav-cta">Get Started</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
+    <section class="hero">
         <div class="hero-content">
-            <div class="hero-text">
-                <div class="hero-badge">
-                    <span></span>
-                    Trusted by Leading Enterprises
-                </div>
-                <h1>
-                    Transform Your Business with 
-                    <span class="gradient-text">Cutting-Edge Technology</span>
-                </h1>
-                <p>
-                    We empower enterprises with innovative solutions that drive growth, 
-                    enhance efficiency, and create lasting competitive advantages in the digital age.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-primary">
-                        Start Your Journey
-                        <span>→</span>
-                    </a>
-                    <a href="#services" class="btn btn-secondary">
-                        Explore Solutions
-                    </a>
-                </div>
-                <div class="stats">
-                    <div class="stat-item">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">Projects Delivered</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">98%</div>
-                        <div class="stat-label">Client Satisfaction</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Expert Support</div>
-                    </div>
-                </div>
+            <div class="hero-badge">
+                <span class="status-dot"></span>
+                Enterprise Ready • AI Powered
             </div>
-            <div class="hero-visual">
-                <div class="floating-card">
-                    <div class="card-icon">💡</div>
-                    <div class="card-title">Innovation First</div>
-                    <div class="card-text">Pioneering solutions that set industry standards</div>
-                </div>
-                <div class="floating-card">
-                    <div class="card-icon">🎯</div>
-                    <div class="card-title">Result-Driven</div>
-                    <div class="card-text">Measurable outcomes that exceed expectations</div>
-                </div>
-                <div class="floating-card">
-                    <div class="card-icon">⚡</div>
-                    <div class="card-title">Rapid Deployment</div>
-                    <div class="card-text">Fast implementation without compromising quality</div>
-                </div>
+            <h1>
+                Build The Future<br>
+                With <span class="gradient-text">Next-Gen Tech</span>
+            </h1>
+            <p>
+                Transform your business with cutting-edge AI solutions, cloud infrastructure, 
+                and enterprise-grade security that scales with your ambition.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Start Your Journey</a>
+                <a href="#services" class="btn btn-secondary">Explore Solutions</a>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
     <section id="services" class="services">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-tag">Our Expertise</span>
-                <h2>Enterprise-Grade Solutions</h2>
-                <p>Comprehensive technology services designed to propel your business forward</p>
+        <div class="services-container">
+            <div class="section-header reveal">
+                <span class="section-tag">What We Deliver</span>
+                <h2>Enterprise Solutions<br>That Scale</h2>
+                <p>Comprehensive technology services for the modern enterprise</p>
             </div>
-            <div class="services-grid">
-                <div class="service-card fade-in">
-                    <div class="service-number">01</div>
-                    <div class="service-icon">🚀</div>
-                    <h3>Digital Transformation</h3>
-                    <p>End-to-end digital transformation services that modernize operations, enhance customer experiences, and unlock new revenue streams.</p>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-number">02</div>
-                    <div class="service-icon">☁️</div>
-                    <h3>Cloud Infrastructure</h3>
-                    <p>Scalable, secure, and cost-effective cloud solutions with seamless migration and ongoing optimization for peak performance.</p>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-number">03</div>
-                    <div class="service-icon">🤖</div>
-                    <h3>AI & Machine Learning</h3>
-                    <p>Intelligent automation and predictive analytics that transform data into actionable insights and competitive advantages.</p>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-number">04</div>
-                    <div class="service-icon">🔐</div>
-                    <h3>Cybersecurity</h3>
-                    <p>Enterprise-grade security solutions with advanced threat detection, compliance management, and 24/7 monitoring.</p>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-number">05</div>
-                    <div class="service-icon">📊</div>
-                    <h3>Business Intelligence</h3>
-                    <p>Advanced analytics platforms that provide real-time insights, custom dashboards, and data-driven decision-making tools.</p>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-number">06</div>
-                    <div class="service-icon">⚙️</div>
-                    <h3>DevOps Solutions</h3>
-                    <p>Streamlined development workflows with CI/CD pipelines, infrastructure as code, and automated deployment strategies.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <div class="features-grid">
-                <div class="feature-image fade-in">
-                    <div class="feature-icon-large">💎</div>
+            <div class="bento-grid">
+                <div class="bento-card bento-large reveal">
+                    <span class="service-icon">🚀</span>
+                    <h3>Digital Transformation</h3>
+                    <p>End-to-end modernization of your business operations, processes, and customer experiences with cutting-edge technology.</p>
                 </div>
-                <div class="fade-in">
-                    <span class="section-tag">Why Choose Us</span>
-                    <h2 style="font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; margin-bottom: 2rem; letter-spacing: -1px;">
-                        Excellence in Every Detail
-                    </h2>
-                    <ul class="features-list">
-                        <li>
-                            <div class="feature-check">✓</div>
-                            <div class="feature-content">
-                                <h4>Proven Track Record</h4>
-                                <p>Decade of excellence delivering solutions for Fortune 500 companies and innovative startups</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="feature-check">✓</div>
-                            <div class="feature-content">
-                                <h4>Expert Team</h4>
-                                <p>Certified professionals with deep expertise in latest technologies and industry best practices</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="feature-check">✓</div>
-                            <div class="feature-content">
-                                <h4>Agile Methodology</h4>
-                                <p>Flexible, iterative approach ensuring rapid delivery and continuous improvement</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="feature-check">✓</div>
-                            <div class="feature-content">
-                                <h4>24/7 Support</h4>
-                                <p>Round-the-clock technical support and dedicated account management for peace of mind</p>
-                            </div>
-                        </li>
-                    </ul>
+                <div class="bento-card bento-large reveal">
+                    <span class="service-icon">🤖</span>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Intelligent automation and predictive analytics that transform raw data into actionable insights and competitive advantages.</p>
+                </div>
+                <div class="bento-card bento-medium reveal">
+                    <span class="service-icon">☁️</span>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>Scalable, secure cloud solutions with seamless migration.</p>
+                </div>
+                <div class="bento-card bento-medium reveal">
+                    <span class="service-icon">🔐</span>
+                    <h3>Cybersecurity</h3>
+                    <p>Enterprise-grade security with 24/7 monitoring and protection.</p>
+                </div>
+                <div class="bento-card bento-medium reveal">
+                    <span class="service-icon">📊</span>
+                    <h3>Data Analytics</h3>
+                    <p>Real-time insights that drive smarter business decisions.</p>
+                </div>
+                <div class="bento-card bento-wide reveal">
+                    <h3>Ready to Transform Your Business?</h3>
+                    <p>Join hundreds of companies that trust Credo Tech for their digital transformation journey.</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card reveal">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Expert Support</div>
                 </div>
             </div>
         </div>
@@ -1300,92 +954,64 @@
 
     <!-- Contact Section -->
     <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-tag">Let's Talk</span>
-                <h2>Start Your Project Today</h2>
-                <p>Our team is ready to discuss your needs and create a tailored solution</p>
-            </div>
-            <div class="contact-container fade-in">
-                <div class="form-content">
-                    <div class="success-message" id="successMessage">
-                        ✓ Thank you for reaching out! We'll get back to you within 24 hours.
-                    </div>
-                    <form id="contactForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="firstName">First Name</label>
-                                <input type="text" id="firstName" name="firstName" placeholder="John" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="lastName">Last Name</label>
-                                <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="email">Email Address</label>
-                                <input type="email" id="email" name="email" placeholder="john.doe@company.com" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="company">Company Name</label>
-                            <input type="text" id="company" name="company" placeholder="Your Company Ltd.">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Project Details</label>
-                            <textarea id="message" name="message" placeholder="Tell us about your project, goals, and timeline..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary submit-btn">
-                            Send Message
-                            <span>→</span>
-                        </button>
-                    </form>
+        <div class="contact-container reveal">
+            <div class="contact-content">
+                <h2>Let's Build<br>Something Great</h2>
+                <p class="contact-subtitle">Get in touch and let's discuss your next project</p>
+                <div class="success-message" id="successMessage">
+                    ✓ Message sent! We'll get back to you within 24 hours.
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social Section -->
-    <section class="social">
-        <div class="social-container fade-in">
-            <h3>Connect With Us</h3>
-            <p>Follow our journey and stay updated with the latest in tech innovation</p>
-            <a href="https://instagram.com/credo____tech" target="_blank" rel="noopener noreferrer" class="social-link">
-                <span class="social-icon">📸</span>
-                <span class="social-username">@credo____tech</span>
-            </a>
-        </div>
-    </section>
-
-    <!-- CTA Banner -->
-    <section class="cta-banner">
-        <div class="cta-content fade-in">
-            <h2>Ready to Transform Your Business?</h2>
-            <p>Join hundreds of companies that trust Credo Tech for their digital transformation</p>
-            <div class="cta-buttons">
-                <a href="#contact" class="btn btn-white">Schedule Consultation</a>
-                <a href="#services" class="btn btn-outline">View Case Studies</a>
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="john@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company" placeholder="Your Company Ltd.">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tell us about your project</label>
+                        <textarea id="message" name="message" placeholder="Share your vision with us..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="footer-content">
+        <div class="footer-container">
             <div class="footer-brand">
-                <h3>CREDO TECH</h3>
+                <h3>CREDO</h3>
                 <p>Empowering businesses with innovative technology solutions that drive growth and success in the digital era.</p>
+                <a href="https://instagram.com/credo____tech" target="_blank" class="social-link">
+                    <span>📸</span>
+                    <span>@credo____tech</span>
+                </a>
             </div>
             <div class="footer-section">
-                <h4>Solutions</h4>
+                <h4>Services</h4>
                 <ul>
                     <li><a href="#services">Digital Transformation</a></li>
-                    <li><a href="#services">Cloud Services</a></li>
+                    <li><a href="#services">Cloud Infrastructure</a></li>
                     <li><a href="#services">AI & ML</a></li>
                     <li><a href="#services">Cybersecurity</a></li>
                 </ul>
@@ -1393,8 +1019,8 @@
             <div class="footer-section">
                 <h4>Company</h4>
                 <ul>
-                    <li><a href="#home">About Us</a></li>
-                    <li><a href="#features">Why Choose Us</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#about">Why Choose Us</a></li>
                     <li><a href="#contact">Careers</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -1410,36 +1036,12 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Credo Tech. All rights reserved. | Privacy Policy | Terms of Service</p>
+            <p>© 2026 Credo Tech. All rights reserved.</p>
         </div>
     </footer>
 
     <script>
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Form handling with Formspree
+        // Form handling
         const contactForm = document.getElementById('contactForm');
         const successMessage = document.getElementById('successMessage');
 
@@ -1448,10 +1050,9 @@
             
             const formData = new FormData(contactForm);
             const submitBtn = contactForm.querySelector('.submit-btn');
-            const originalBtnText = submitBtn.innerHTML;
+            const originalText = submitBtn.textContent;
             
-            // Show loading state
-            submitBtn.innerHTML = 'Sending...';
+            submitBtn.textContent = 'Sending...';
             submitBtn.disabled = true;
             
             try {
@@ -1466,43 +1067,47 @@
                 if (response.ok) {
                     successMessage.classList.add('show');
                     contactForm.reset();
-                    
                     setTimeout(() => {
                         successMessage.classList.remove('show');
                     }, 5000);
                 } else {
-                    alert('Oops! There was a problem sending your message. Please try again.');
+                    alert('Error sending message. Please try again.');
                 }
             } catch (error) {
-                alert('Oops! There was a problem sending your message. Please try again.');
+                alert('Error sending message. Please try again.');
             } finally {
-                submitBtn.innerHTML = originalBtnText;
+                submitBtn.textContent = originalText;
                 submitBtn.disabled = false;
             }
         });
 
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
         });
 
-        // Service cards stagger animation
-        document.querySelectorAll('.service-card').forEach((card, index) => {
-            card.style.animationDelay = `${index * 0.1}s`;
-        });
+        // Scroll reveal animations
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
     </script>
 </body>
 </html>
